@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple To-Do App</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background-color: rgb(247, 85, 85);
+      }
+
+      .container {
+        background-color: rgb(255, 107, 107);
+        color: white;
+        padding: 60px;
+        border-radius: 20px;
+        transition: transform 0.3s ease;
+        box-shadow: 0 0 10px black,inset 0 0 100px red;
+      }
+
+      .container:hover {
+        transform: translateY(-5px);
+      }
+
+      .container h1 {
+        padding-bottom: 15px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      .container input {
+        padding: 10px 15px;
+        border-radius: 6px;
+        border: none;
+        font-family: monospace;
+      }
+
+      .container .btn {
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        font-family: monospace;
+        background-color: rgb(255, 166, 0);
+        color: white;
+      }
+      .container .list li {
+        padding-top: 20px;
+        list-style: none;
+      }
+
+      .container li .delete {
+        background-color: red;
+      }
+
+      .container li .edit {
+        background-color: rgb(0, 217, 255);
+      }
+
+      .container li .save {
+        background-color: rgb(0, 0, 0);
+      }
+      .list li {
+        list-style: none;
+        background: #f9f9f9;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        color: black;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Poppins";
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>To-Do App</h1>
+      <input
+        type="text"
+        class="inputText"
+        placeholder="Type Your Task..."
+        required
+      />
+      <button class="add btn">Add</button>
+      <ul class="list"></ul>
+    </div>
+    <script>
+      let btn = document.querySelector(".add");
+      let text = document.querySelector(".inputText");
+      let ul = document.querySelector(".list");
+      btn.addEventListener("click", () => {
+        if (text.value.trim() === "") return;
+        const li = document.createElement("li");
+        li.innerHTML = `
+        <span class="text">${text.value}</span>
+        <div>
+      <button class="delete btn">Delete</button>
+      <button class="edit btn">Edit</button>
+      <button class="save btn" style="display: none;">Save</button>
+        </div>
+        `;
+        const textSpan = li.querySelector(".text");
+        const deletebtn = li.querySelector(".delete");
+        const editbtn = li.querySelector(".edit");
+        const savebtn = li.querySelector(".save");
+        deletebtn.addEventListener("click",()=>{
+          li.remove();
+        });
+        editbtn.addEventListener("click",()=>{
+          const currentText = textSpan.textContent;
+          textSpan.innerHTML = `<input type='text' class='editInput' value='${currentText}'>`;
+          savebtn.style.display = "inline-block"
+          editbtn.style.display = "none"
+        });
+        savebtn.addEventListener("click",()=>{
+          const newValue = li.querySelector(".editInput").value;
+        textSpan.textContent = newValue;
+          savebtn.style.display = "none"
+          editbtn.style.display = "inline-block"
+        })
+        ul.appendChild(li);
+        text.value = "";
+      });
+    </script>
+  </body>
+</html>
